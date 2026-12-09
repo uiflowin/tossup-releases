@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks for buying Tossup</title>
+<!--
+  Set this page as the Dodo Payments static checkout redirect_url, e.g.
+  https://checkout.dodopayments.com/buy/<product_id>?quantity=1&redirect_url=https://tossup.app/thanks
+  Dodo appends ?payment_id=…&status=…&license_key=… . The status is only a hint; the key is checked
+  by the app against Dodo when it activates, so nothing here needs to be trusted.
+-->
+<style>
+  :root { color-scheme: light dark; --ink:#1d1d1f; --mute:#6e6e73; --bg:#f4f3f1; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f4; --mute:#9b9ca2; --bg:#111214; --card:#1f2023; } }
+  body { margin:0; min-height:100svh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+         font:15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif; }
+  main { width:min(440px, calc(100% - 32px)); background:var(--card); border-radius:20px; padding:32px;
+         box-shadow:0 0 0 .5px rgba(0,0,0,.1), 0 24px 50px -24px rgba(0,0,0,.35); text-align:center; }
+  h1 { font-size:26px; letter-spacing:-.02em; margin:0 0 6px; }
+  p { color:var(--mute); margin:0 0 20px; }
+  code { display:block; font:14px ui-monospace, "SF Mono", Menlo, monospace; padding:12px; border-radius:10px;
+         background:rgba(127,127,127,.12); word-break:break-all; margin-bottom:16px; user-select:all; }
+  a.btn, button { display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 18px; border-radius:10px;
+         font:500 14px inherit; border:0; cursor:pointer; text-decoration:none; }
+  a.btn { background:var(--ink); color:var(--bg); }
+  button { background:rgba(127,127,127,.14); color:var(--ink); margin-left:8px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Thank you!</h1>
+  <p id="lead">Opening Tossup to unlock it…</p>
+  <div id="keyBox" hidden>
+    <code id="key"></code>
+    <a class="btn" id="open" href="#">Unlock in Tossup</a><button type="button" id="copy">Copy key</button>
+  </div>
+  <p id="none" hidden>Your license key is on its way to your inbox. Paste it into Tossup → Settings → License.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const key = (q.get('license_key') || '').split(',')[0].trim();
+  if (key) {
+    const link = 'tossup://activate?key=' + encodeURIComponent(key);
+    document.getElementById('key').textContent = key;
+    document.getElementById('open').href = link;
+    document.getElementById('keyBox').hidden = false;
+    document.getElementById('lead').textContent = 'Your license key is below and in your email. If Tossup did not open, click Unlock.';
+    document.getElementById('copy').onclick = () => navigator.clipboard.writeText(key).then(() => {
+      document.getElementById('copy').textContent = 'Copied';
+    });
+    setTimeout(() => { location.href = link; }, 600);
+  } else {
+    document.getElementById('lead').hidden = true;
+    document.getElementById('none').hidden = false;
+  }
+</script>
+</body>
+</html>
