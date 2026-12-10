@@ -196,6 +196,7 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font: 400 22px/1 var(--mono); color: var(--dim); }
 details[open] summary::after { content: "\2212"; }
 details p { margin: -6px 0 22px; color: var(--mute); max-width: 640px; }
+details p a { color: var(--ink); text-underline-offset: 3px; }
 
 /* final + footer */
 .final { text-align: center; padding: 140px 0; }
@@ -444,7 +445,7 @@ footer a:hover { color: var(--ink); }
       <details class="reveal"><summary>Can Tossup delete something important?</summary><p>Tossed files go to the Trash, not straight to deletion, and <kbd>&#8984;Z</kbd> puts them back. Personal files like videos and documents ask for a second toss to confirm. Files are only removed for good when you hold the Empty Trash button, and only the ones Tossup moved.</p></details>
       <details class="reveal"><summary>Why does it ask for Full Disk Access?</summary><p>It doesn't have to. Without it Tossup still finds most things. With it, it can also see Docker disks, device backups and a few caches that macOS keeps in protected folders.</p></details>
       <details class="reveal"><summary>Can I use one license on two Macs?</summary><p>No. Each $5 license unlocks one Mac. To use Tossup on another Mac, buy a second license.</p></details>
-      <details class="reveal"><summary>I reinstalled macOS or replaced my Mac. What now?</summary><p>Reinstalling the app keeps it unlocked. If you erased your Mac or moved to a new one, write to us with your license key and we'll reset it so you can activate again.</p></details>
+      <details class="reveal"><summary>I reinstalled macOS or replaced my Mac. What now?</summary><p>Reinstalling the app keeps it unlocked. If you erased your Mac or moved to a new one, email <a href="mailto:hi@uiflow.in">hi@uiflow.in</a> with your license key and we'll reset it so you can activate again.</p></details>
       <details class="reveal"><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 14 Sonoma or later, Apple Silicon or Intel.</p></details>
     </div>
   </div>
@@ -462,7 +463,7 @@ footer a:hover { color: var(--ink); }
 <footer>
   <div class="wrap">
     <span>&copy; 2026 UIFlow Technologies Private Limited</span>
-    <span><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/uiflowin/tossup-releases/releases">Release notes</a></span>
+    <span><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/uiflowin/tossup-releases/releases">Release notes</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
   </div>
 </footer>
 

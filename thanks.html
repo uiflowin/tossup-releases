@@ -19,6 +19,8 @@
          box-shadow:0 0 0 .5px rgba(0,0,0,.1), 0 24px 50px -24px rgba(0,0,0,.35); text-align:center; }
   h1 { font-size:26px; letter-spacing:-.02em; margin:0 0 6px; }
   p { color:var(--mute); margin:0 0 20px; }
+  p.help { font-size:13px; margin:24px 0 0; }
+  p.help a { color:inherit; }
   code { display:block; font:14px ui-monospace, "SF Mono", Menlo, monospace; padding:12px; border-radius:10px;
          background:rgba(127,127,127,.12); word-break:break-all; margin-bottom:16px; user-select:all; }
   a.btn, button { display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 18px; border-radius:10px;
@@ -37,6 +39,7 @@
     <a class="btn" id="open" href="#">Unlock in Tossup</a><button type="button" id="copy">Copy key</button>
   </div>
   <p id="none" hidden>Your license key is on its way to your inbox. Paste it into Tossup → Settings → License.</p>
+  <p class="help">Questions or trouble unlocking? Email <a href="mailto:hi@uiflow.in">hi@uiflow.in</a>.</p>
 </main>
 <script>
   const q = new URLSearchParams(location.search);
