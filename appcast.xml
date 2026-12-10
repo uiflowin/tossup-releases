@@ -6,6 +6,20 @@
         <description>Tossup updates</description>
         <language>en</language>
         <item>
+            <title>1.0.4</title>
+            <pubDate>Thu, 10 Dec 2026 15:51:01 +0530</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.4/Tossup-1.0.4.dmg" length="3351026" type="application/octet-stream" sparkle:edSignature="WwWZ7wAWaoPUP9Gn9/cCqaAaRGGN1Qk+q8rSpDzH5lJIXiAMu6SXND+Tg+WHIhKi2jUnerD3Y14l6HC5EP6hBw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.4/Tossup5-4.delta" sparkle:deltaFrom="4" length="315430" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="AMIeNX4U0pgL3yeNrtYKJi7nH7M5a6AVmk8FIlZ1ZUbUMEW0VFM7Ds2BsQv8ccDNCUi/OB5lcMTvjS4w4zR+Aw=="/>
+                <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.4/Tossup5-3.delta" sparkle:deltaFrom="3" length="348142" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="4XwexmdNvo5YD5ERWzBZyPbu/EtqobWKUjU1Xb4zB65vtvIqRhSGLRbkFKzvXR8URzSYkDcEyGKC9i+o5MkyCQ=="/>
+                <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.4/Tossup5-2.delta" sparkle:deltaFrom="2" length="361962" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="AOPgjw8rz0njGAIJMgEkfH69jM68RRBtyAfT4S2SPZ0up0VArEIdPMutmwVS2TZ1t0C2X1qhIlav93DOqch8Bg=="/>
+                <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.4/Tossup5-1.delta" sparkle:deltaFrom="1" length="368594" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Jthta4NpFFbdNl8zzIKXf7c5JIHupiqm8pNTAPTHvujLEh8KTb603rvSVCRsf7EaRR3Ob0H8Khe1LrJATdBvAA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.0.3</title>
             <pubDate>Thu, 10 Dec 2026 14:22:15 +0530</pubDate>
             <sparkle:version>4</sparkle:version>
@@ -28,17 +42,6 @@
             <sparkle:deltas>
                 <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.2/Tossup3-2.delta" sparkle:deltaFrom="2" length="160190" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="tX4E634fiAR8TeJKq1tuVNJwGmY7O9Ra/y9p8eqMHPJlhmKK8Eo4ugFKB4vsxotYFEo+aTrsxzXu/7UtbRiuCQ=="/>
                 <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.2/Tossup3-1.delta" sparkle:deltaFrom="1" length="170046" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="IT7rkex/CU8lO1jXEnkMinjRomPOnWqoeZ5xyOLF6cGVAeLMOTIcn6oxEYf07V0hOd6J/FV9ABWsZBZjGiAqBg=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.0.1</title>
-            <pubDate>Thu, 10 Dec 2026 13:19:55 +0530</pubDate>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.1/Tossup-1.0.1.dmg" length="3253918" type="application/octet-stream" sparkle:edSignature="mckf1yMNE2EqEnV2LjDmPIqt/VmJ2vy8lmnDL3YtMNt2urEgR3Uk/vD70Tp4WYLOx1LfxnRBpm/mVUb/+zscBQ=="/>
-            <sparkle:deltas>
-                <enclosure url="https://github.com/uiflowin/tossup-releases/releases/download/v1.0.1/Tossup2-1.delta" sparkle:deltaFrom="1" length="112494" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976464" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="S4Mqby9R8B+fVi6HKuc13g90bCjlpe3bR5rtKBscPuYcCFC2MzRcTA5YwCQ+QOkX3kAPY/1BKCxt0T0bEAg9BQ=="/>
             </sparkle:deltas>
         </item>
     </channel>
