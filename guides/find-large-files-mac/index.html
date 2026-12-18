@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find large files on your Mac (Finder, Storage settings and Terminal) | Tossup</title>
+<meta name="description" content="Three ways to find the largest files on a Mac: Storage settings&#x27; Large Files list, a Finder size search, and Terminal commands with find and mdfind, plus what the big files usually turn out to be.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/find-large-files-mac/">
+<meta property="og:title" content="How to find large files on your Mac (Finder, Storage settings and Terminal) | Tossup">
+<meta property="og:description" content="Three ways to find the largest files on a Mac: Storage settings&#x27; Large Files list, a Finder size search, and Terminal commands with find and mdfind, plus what the big files usually turn out to be.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/find-large-files-mac/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to find large files on your Mac (Finder, Storage settings and Terminal) | Tossup">
+<meta name="twitter:description" content="Three ways to find the largest files on a Mac: Storage settings&#x27; Large Files list, a Finder size search, and Terminal commands with find and mdfind, plus what the big files usually turn out to be.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find large files on your Mac", "description": "Three ways to find the largest files on a Mac: Storage settings' Large Files list, a Finder size search, and Terminal commands with find and mdfind, plus what the big files usually turn out to be.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/find-large-files-mac/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["find large files Mac", "Finder search", "macOS disk space"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to find large files on your Mac", "item": "https://tossup.uiflow.in/guides/find-large-files-mac/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I see the largest files on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Open System Settings › General › Storage, click the info button next to Documents and choose Large Files. Or in Terminal run find ~ -type f -size +1G to list files over 1 GB."}}, {"@type": "Question", "name": "Why doesn't Finder show all my large files?", "acceptedAnswer": {"@type": "Answer", "text": "Finder search uses Spotlight, which skips hidden folders and most of ~/Library. Files like Docker's disk image or AI model blobs only show up with Terminal's find command."}}, {"@type": "Question", "name": "Does deleting from Storage settings move files to the Trash?", "acceptedAnswer": {"@type": "Answer", "text": "No. Delete in Storage settings removes files permanently. Use Show in Finder and move them to the Trash if you want a way back."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Storage</div>
+  <h1>How to find large files on your Mac</h1>
+  <p class="dek">A handful of big files often take more space than everything else combined: a screen recording, a VM disk, an export you forgot. Here are three ways to find them, from no-Terminal to one-liner.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>2 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#1-storage-settings-no-terminal">1. Storage settings (no Terminal)</a></li><li><a href="#2-finder-search-by-size">2. Finder search by size</a></li><li><a href="#3-terminal">3. Terminal</a></li><li><a href="#what-the-big-files-usually-are">What the big files usually are</a></li><li><a href="#before-you-delete">Before you delete</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>List every file over 1 GB in your home folder, largest last:</p>
+<pre><code>find ~ -type f -size +1G -not -path "*/Library/*" -exec du -h {} + 2>/dev/null | sort -h</code></pre>
+<p>Or, without Terminal: <strong>System Settings › General › Storage</strong>, click ⓘ next to <strong>Documents</strong>, and open <strong>Large Files</strong>.</p>
+</div>
+
+<h2 id="1-storage-settings-no-terminal">1. Storage settings (no Terminal)</h2>
+<p>Open <strong>System Settings › General › Storage</strong> and click the ⓘ button next to <strong>Documents</strong>. The <strong>Large Files</strong> tab lists files over a few hundred megabytes, sorted by size, with their kind and last-opened date. Select one or more and click <strong>Delete</strong>; the <strong>Downloads</strong> and <strong>File Browser</strong> tabs are useful too.</p>
+<div class="note warn"><p>Delete here is permanent; it doesn't go to the Trash. If you're not sure about a file, right-click it and choose <strong>Show in Finder</strong>, then move it to the Trash from there.</p></div>
+
+<h2 id="2-finder-search-by-size">2. Finder search by size</h2>
+<ol>
+<li>Open a Finder window and press <kbd>⌘F</kbd>.</li>
+<li>Click <strong>This Mac</strong> (or your home folder) as the search scope.</li>
+<li>Change the first criteria menu from <strong>Kind</strong> to <strong>Other…</strong>, find <strong>File Size</strong>, tick it and click OK.</li>
+<li>Set it to <strong>is greater than</strong> 1 GB (or 500 MB).</li>
+</ol>
+<p>Switch to list view and sort by <strong>Size</strong>. Click <strong>Save</strong> to keep it as a Smart Folder in the sidebar for next time.</p>
+<p>Finder search uses Spotlight, so it won't show files in folders Spotlight skips, such as hidden folders and most of <code>~/Library</code>.</p>
+
+<h2 id="3-terminal">3. Terminal</h2>
+<h3>Find files over a size</h3>
+<pre><code>find ~ -type f -size +1G -exec du -h {} + 2>/dev/null | sort -h</code></pre>
+<p>This checks everything in your home folder, including hidden folders, so it finds things Finder misses (VM disks, Docker's disk image, model files). Change <code>+1G</code> to <code>+500M</code> to cast a wider net.</p>
+
+<h3>Faster, with Spotlight's index</h3>
+<pre><code>mdfind 'kMDItemFSSize > 1000000000' -onlyin ~</code></pre>
+<p>Instant, but like Finder search it only sees what Spotlight indexes.</p>
+
+<h3>Biggest folders, not files</h3>
+<p>Sometimes the space is thousands of small files in one folder (node_modules, caches). Find the biggest folders one level down, then drill in:</p>
+<pre><code>du -sh ~/* ~/.[!.]* 2>/dev/null | sort -h | tail -15</code></pre>
+
+<h2 id="what-the-big-files-usually-are">What the big files usually are</h2>
+<div class="table"><table>
+<tr><th>File</th><th>Usually</th><th>Safe to delete?</th></tr>
+<tr><td><code>.mov</code> in Desktop or Movies</td><td>Screen recordings</td><td>Yours to judge; long ones are 1–5 GB</td></tr>
+<tr><td><code>.dmg</code>, <code>.pkg</code>, <code>.zip</code> in Downloads</td><td>Installers</td><td>Yes, once the app is installed</td></tr>
+<tr><td><code>.xip</code></td><td>Xcode installers</td><td>Yes, once Xcode is installed</td></tr>
+<tr><td><code>Docker.raw</code></td><td>Docker Desktop's disk</td><td><a href="/guides/shrink-docker-raw/">Prune instead</a></td></tr>
+<tr><td><code>.pvm</code>, <code>.utm</code>, <code>.vmwarevm</code></td><td>Virtual machines</td><td>If you no longer use the VM</td></tr>
+<tr><td><code>.gguf</code>, <code>.safetensors</code>, blobs in <code>~/.ollama</code></td><td>AI models</td><td><a href="/guides/remove-local-ai-models/">Remove with the tool</a></td></tr>
+<tr><td><code>.ipsw</code></td><td>iPhone or iPad firmware downloads</td><td>Yes</td></tr>
+<tr><td><code>.photoslibrary</code></td><td>Your Photos library</td><td>No. Manage it in Photos</td></tr>
+</table></div>
+
+<h2 id="before-you-delete">Before you delete</h2>
+<ul>
+<li>Move files to the Trash rather than deleting them outright, and empty it once you're sure.</li>
+<li>Press <kbd>Space</kbd> in Finder to Quick Look a video or document before deciding.</li>
+<li>Don't delete big files inside app bundles or <code>~/Library/Application Support</code> without knowing which app uses them.</li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup looks for big and old files across your Mac, along with developer folders, and shows them one card at a time with a preview, the last time you opened each, and a second confirmation for anything personal. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>How do I see the largest files on my Mac?</summary><p>Open System Settings › General › Storage, click the info button next to Documents and choose Large Files. Or in Terminal run find ~ -type f -size +1G to list files over 1 GB.</p></details><details><summary>Why doesn&#x27;t Finder show all my large files?</summary><p>Finder search uses Spotlight, which skips hidden folders and most of ~/Library. Files like Docker's disk image or AI model blobs only show up with Terminal's find command.</p></details><details><summary>Does deleting from Storage settings move files to the Trash?</summary><p>No. Delete in Storage settings removes files permanently. Use Show in Finder and move them to the Trash if you want a way back.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/how-to-free-up-space-on-mac/"><small>Guide · Start here</small><b>How to free up space on your Mac: the complete checklist</b><span>Every place space hides on a Mac, quickest wins first, with what&#x27;s safe to delete.</span></a><a class="card-link" href="/guides/reduce-system-data-mac/"><small>Guide · Storage</small><b>What is System Data on a Mac, and how do you reduce it?</b><span>What&#x27;s inside the gray System Data bar, and how to clear each part safely.</span></a><a class="card-link" href="/guides/free-up-mac-storage-without-icloud/"><small>Guide · Storage</small><b>Mac storage full? Don&#x27;t buy more iCloud until you&#x27;ve read this</b><span>What iCloud&#x27;s Optimize Mac Storage really does, and how to free space without a subscription.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

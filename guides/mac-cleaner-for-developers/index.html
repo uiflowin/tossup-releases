@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The best Mac cleaner for developers: what to look for | Tossup</title>
+<meta name="description" content="General Mac cleaners miss most of what fills a developer&#x27;s disk. What a Mac cleaner for developers should find (node_modules, Xcode, Docker, AI models, caches, worktrees), how it should keep you safe, and the tools worth knowing, free and paid.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/mac-cleaner-for-developers/">
+<meta property="og:title" content="The best Mac cleaner for developers: what to look for | Tossup">
+<meta property="og:description" content="General Mac cleaners miss most of what fills a developer&#x27;s disk. What a Mac cleaner for developers should find (node_modules, Xcode, Docker, AI models, caches, worktrees), how it should keep you safe, and the tools worth knowing, free and paid.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/mac-cleaner-for-developers/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The best Mac cleaner for developers: what to look for | Tossup">
+<meta name="twitter:description" content="General Mac cleaners miss most of what fills a developer&#x27;s disk. What a Mac cleaner for developers should find (node_modules, Xcode, Docker, AI models, caches, worktrees), how it should keep you safe, and the tools worth knowing, free and paid.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What makes a good Mac cleaner for developers", "description": "General Mac cleaners miss most of what fills a developer's disk. What a Mac cleaner for developers should find (node_modules, Xcode, Docker, AI models, caches, worktrees), how it should keep you safe, and the tools worth knowing, free and paid.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/mac-cleaner-for-developers/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["Mac cleaner for developers", "developer disk space", "node_modules", "Xcode", "Docker"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "What makes a good Mac cleaner for developers", "item": "https://tossup.uiflow.in/guides/mac-cleaner-for-developers/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the best Mac cleaner for developers?", "acceptedAnswer": {"@type": "Answer", "text": "One that understands developer folders: it finds node_modules, build caches, Xcode data, Docker disks, AI models and package caches across all your projects, explains how each comes back, and protects uncommitted work. Tossup is built for exactly this; free tools like DevCleaner for Xcode and npkill cover single categories."}}, {"@type": "Question", "name": "Is CleanMyMac good for developers?", "acceptedAnswer": {"@type": "Answer", "text": "CleanMyMac is a strong general maintenance suite and covers some Xcode junk, but it isn't built around project folders, so it can miss node_modules, virtual environments, Docker data and AI models spread across your projects."}}, {"@type": "Question", "name": "Is there a free Mac cleaner for developers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for single categories: DevCleaner for Xcode for Xcode data, npkill for node_modules, and the built-in commands of Docker and each package manager. Tossup's scan is free too; cleaning costs $5 once."}}, {"@type": "Question", "name": "Is it safe to let a cleaner delete developer folders?", "acceptedAnswer": {"@type": "Answer", "text": "Dependencies, caches and build output are safe because they rebuild. The risks are project folders with uncommitted work, Xcode archives you still need for crash reports, and Docker volumes with data. A good cleaner flags those and makes deletion reversible."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Developers</div>
+  <h1>What makes a good Mac cleaner for developers</h1>
+  <p class="dek">General-purpose cleaners were built for browser caches and old downloads. A developer's disk fills up with project dependencies, build output, containers and models scattered across dozens of folders. Here's what to look for, and the tools that do it, including free ones.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>3 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#why-general-cleaners-miss-it">Why general cleaners miss it</a></li><li><a href="#what-it-should-find">What it should find</a></li><li><a href="#how-it-should-behave">How it should behave</a></li><li><a href="#the-tools-worth-knowing">The tools worth knowing</a></li><li><a href="#doing-it-by-hand">Doing it by hand</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>A good cleaner for developers knows what developer folders are, finds them across all your projects, tells you how each comes back, and never deletes your uncommitted work. Free single-purpose tools cover parts of this; <a href="/">Tossup</a> covers most of it in one app for $5 once.</p>
+</div>
+
+<h2 id="why-general-cleaners-miss-it">Why general cleaners miss it</h2>
+<p>Most Mac cleaners scan a fixed list of system and app locations: <code>~/Library/Caches</code>, logs, mail downloads, the Trash. That's useful, but on a developer's Mac the biggest items are elsewhere:</p>
+<ul>
+<li>Inside every project folder (<code>node_modules</code>, <code>.venv</code>, <code>target</code>, <code>.next</code>, <code>build</code>).</li>
+<li>In dotfolders in your home directory (<code>~/.npm</code>, <code>~/.cache/huggingface</code>, <code>~/.ollama</code>, <code>~/.gradle</code>).</li>
+<li>In one huge file (<code>Docker.raw</code>) that's dangerous to delete while Docker runs.</li>
+<li>In <code>~/Library/Developer</code>, where some folders rebuild themselves and others (Xcode archives) shouldn't be cleared blindly.</li>
+</ul>
+<p>A cleaner that doesn't know these exist can't find them; one that doesn't understand them can't tell you which are safe.</p>
+
+<h2 id="what-it-should-find">What it should find</h2>
+<div class="table"><table>
+<tr><th>Category</th><th>Examples</th></tr>
+<tr><td>Project dependencies</td><td>node_modules, Python virtual environments, Pods</td></tr>
+<tr><td>Build output and caches</td><td>Xcode DerivedData, <code>.next</code>, <code>.turbo</code>, <code>.parcel-cache</code>, <code>.svelte-kit</code>, Rust <code>target</code></td></tr>
+<tr><td>Apple platform tooling</td><td>Simulators and runtimes, iOS DeviceSupport, SwiftUI previews, archives</td></tr>
+<tr><td>Containers and VMs</td><td>Docker Desktop's disk image, emulator images</td></tr>
+<tr><td>Local AI</td><td>Ollama, Hugging Face and LM Studio models</td></tr>
+<tr><td>Package caches</td><td>npm, pnpm, Yarn, Bun, pip, uv, Cargo, Gradle, CocoaPods, Swift PM, Homebrew</td></tr>
+<tr><td>Agent leftovers</td><td>Git worktrees from Claude Code and other coding agents</td></tr>
+<tr><td>The usual suspects</td><td>Old installers, big videos, screen recordings, app caches</td></tr>
+</table></div>
+
+<h2 id="how-it-should-behave">How it should behave</h2>
+<h3>Explain each item</h3>
+<p>“node_modules: 1.2 GB” isn't enough. You want to know which project, when you last worked on it, and how to get it back (<code>npm install</code>, “rebuilt on next build”, <code>ollama pull</code>).</p>
+<h3>Group what's scattered</h3>
+<p>Forty node_modules folders should be one decision with a list, not forty separate ones, with an easy way to keep the projects you're still working on.</p>
+<h3>Check with the tools</h3>
+<p>A worktree folder might hold uncommitted work, so the cleaner should ask git. Docker's disk shouldn't be touched while Docker is running. Sparse files like <code>Docker.raw</code> should be measured by real size on disk, not the size Finder shows.</p>
+<h3>Be reversible</h3>
+<p>Deleting a project's dependencies is safe; deleting the wrong project isn't. A good cleaner moves things to the Trash, supports undo, and makes you confirm anything personal.</p>
+<h3>Stay local</h3>
+<p>Your project list and file names shouldn't leave your Mac. No account, no telemetry, no cloud scan.</p>
+
+<h2 id="the-tools-worth-knowing">The tools worth knowing</h2>
+<div class="table"><table>
+<tr><th>Tool</th><th>Covers</th><th>Cost</th></tr>
+<tr><td><a href="/">Tossup</a></td><td>node_modules, virtual environments, web build caches, Xcode data, Docker, AI models, package caches, agent worktrees and big files; one card at a time, Trash and undo</td><td>Free scan, $5 once to clean</td></tr>
+<tr><td>DevCleaner for Xcode</td><td>Xcode: DerivedData, archives, device support, simulators</td><td>Free (tip jar)</td></tr>
+<tr><td>npkill</td><td>node_modules, from the terminal</td><td>Free, open source</td></tr>
+<tr><td><code>docker system prune</code></td><td>Docker images, containers and build cache</td><td>Built in</td></tr>
+<tr><td>Package manager commands</td><td><code>npm cache clean</code>, <code>pip cache purge</code>, <code>brew cleanup</code> and others</td><td>Built in</td></tr>
+<tr><td>DaisyDisk</td><td>A visual map of everything; you identify developer folders yourself</td><td>Paid, one-time</td></tr>
+<tr><td>CleanMyMac</td><td>System junk, apps, malware; some Xcode junk</td><td>Subscription or one-time</td></tr>
+</table></div>
+<p>The free tools are excellent at their one job. If you only use Xcode, DevCleaner may be all you need; if you only write JavaScript, npkill and an occasional <code>npm cache clean</code> go a long way. The case for a single app is when your disk holds all of it at once, which is most developers' Macs today. Comparisons: <a href="/compare/tossup-vs-cleanmymac/">Tossup vs CleanMyMac</a>, <a href="/compare/tossup-vs-daisydisk/">Tossup vs DaisyDisk</a>.</p>
+
+<h2 id="doing-it-by-hand">Doing it by hand</h2>
+<p>Every category has a guide with the exact commands, no app needed:</p>
+<ul>
+<li><a href="/guides/delete-node-modules/">Find and delete node_modules</a></li>
+<li><a href="/guides/clear-xcode-deriveddata/">Clear Xcode DerivedData and simulators</a></li>
+<li><a href="/guides/shrink-docker-raw/">Shrink Docker.raw</a></li>
+<li><a href="/guides/remove-local-ai-models/">Remove local AI models</a></li>
+<li><a href="/guides/clear-package-caches/">Clear package manager caches</a></li>
+<li><a href="/guides/clean-up-git-worktrees/">Clean up agent worktrees</a></li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup finds these on your Mac and shows each one as a card, biggest first, with what it is, when you last used it, and how to get it back. Swipe left to move it to the Trash, right to keep it. ⌘Z undoes. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>What is the best Mac cleaner for developers?</summary><p>One that understands developer folders: it finds node_modules, build caches, Xcode data, Docker disks, AI models and package caches across all your projects, explains how each comes back, and protects uncommitted work. Tossup is built for exactly this; free tools like DevCleaner for Xcode and npkill cover single categories.</p></details><details><summary>Is CleanMyMac good for developers?</summary><p>CleanMyMac is a strong general maintenance suite and covers some Xcode junk, but it isn't built around project folders, so it can miss node_modules, virtual environments, Docker data and AI models spread across your projects.</p></details><details><summary>Is there a free Mac cleaner for developers?</summary><p>Yes, for single categories: DevCleaner for Xcode for Xcode data, npkill for node_modules, and the built-in commands of Docker and each package manager. Tossup's scan is free too; cleaning costs $5 once.</p></details><details><summary>Is it safe to let a cleaner delete developer folders?</summary><p>Dependencies, caches and build output are safe because they rebuild. The risks are project folders with uncommitted work, Xcode archives you still need for crash reports, and Docker volumes with data. A good cleaner flags those and makes deletion reversible.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a><a class="card-link" href="/compare/tossup-vs-cleanmymac/"><small>Compare</small><b>Tossup vs CleanMyMac</b><span>An all-in-one maintenance suite vs a focused cleaner for big files and developer junk.</span></a><a class="card-link" href="/compare/tossup-vs-daisydisk/"><small>Compare</small><b>Tossup vs DaisyDisk</b><span>A map of everything on your disk vs a list of what you can safely let go.</span></a><a class="card-link" href="/guides/delete-node-modules/"><small>Guide · JavaScript</small><b>How to find and delete every node_modules folder on your Mac</b><span>Find every node_modules across your projects, sort by size, and delete the stale ones.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac storage full? Don&#x27;t buy more iCloud until you&#x27;ve tried this | Tossup</title>
+<meta name="description" content="Before paying for more iCloud storage to free up space on your Mac, find what&#x27;s actually filling it. What iCloud&#x27;s Optimize Mac Storage really does, why it can&#x27;t help with developer junk, and how to free space for free.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/free-up-mac-storage-without-icloud/">
+<meta property="og:title" content="Mac storage full? Don&#x27;t buy more iCloud until you&#x27;ve tried this | Tossup">
+<meta property="og:description" content="Before paying for more iCloud storage to free up space on your Mac, find what&#x27;s actually filling it. What iCloud&#x27;s Optimize Mac Storage really does, why it can&#x27;t help with developer junk, and how to free space for free.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/free-up-mac-storage-without-icloud/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac storage full? Don&#x27;t buy more iCloud until you&#x27;ve tried this | Tossup">
+<meta name="twitter:description" content="Before paying for more iCloud storage to free up space on your Mac, find what&#x27;s actually filling it. What iCloud&#x27;s Optimize Mac Storage really does, why it can&#x27;t help with developer junk, and how to free space for free.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mac storage full? Don't buy more iCloud until you've read this", "description": "Before paying for more iCloud storage to free up space on your Mac, find what's actually filling it. What iCloud's Optimize Mac Storage really does, why it can't help with developer junk, and how to free space for free.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/free-up-mac-storage-without-icloud/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["iCloud storage", "Optimize Mac Storage", "free up space on Mac"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "Mac storage full? Don't buy more iCloud until you've read this", "item": "https://tossup.uiflow.in/guides/free-up-mac-storage-without-icloud/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does buying more iCloud storage free up space on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you also turn on Optimize Mac Storage, and only for files iCloud can hold: Desktop and Documents files and photos. It doesn't help with caches, apps, iPhone backups, developer folders or Docker, which are often the biggest items."}}, {"@type": "Question", "name": "What does Optimize Mac Storage do?", "acceptedAnswer": {"@type": "Answer", "text": "It lets macOS remove local copies of iCloud Drive files you haven't opened recently, keeping a placeholder that downloads the file when you open it. Photos has a separate setting that keeps smaller versions of photos on the Mac."}}, {"@type": "Question", "name": "Should I keep code projects in iCloud Drive?", "acceptedAnswer": {"@type": "Answer", "text": "It's best not to. iCloud tries to sync node_modules, build output and .git folders, which wastes space, slows syncing and can confuse git. Keep code in a non-synced folder and use git."}}, {"@type": "Question", "name": "How do I free up space on my Mac for free?", "acceptedAnswer": {"@type": "Answer", "text": "Empty the Trash, delete old installers and iPhone backups, uninstall unused apps, clear caches, and if you write code, clear Xcode DerivedData, stale node_modules and Docker images."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Storage</div>
+  <h1>Mac storage full? Don't buy more iCloud until you've read this</h1>
+  <p class="dek">When the disk fills up, macOS suggests “Store in iCloud”, and the next screen is an upgrade. Sometimes that's the right call. Often, though, the space is junk that shouldn't be stored anywhere, let alone paid for every month.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>3 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#what-store-in-icloud-actually-does">What “Store in iCloud” actually does</a></li><li><a href="#what-icloud-can-t-help-with">What iCloud can&#x27;t help with</a></li><li><a href="#paying-to-store-junk">Paying to store junk</a></li><li><a href="#if-you-write-code-keep-projects-out-of-icloud-drive">If you write code: keep projects out of iCloud Drive</a></li><li><a href="#free-alternatives-to-more-icloud">Free alternatives to more iCloud</a></li><li><a href="#when-icloud-is-worth-it">When iCloud is worth it</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>iCloud is great for syncing and backing up files you care about. It's a poor way to fix a full disk, because the biggest space hogs on most Macs (caches, app data, iPhone backups, developer folders, Docker, virtual machines) can't be moved to iCloud at all. Clear those first. If you still need room afterward, then decide on iCloud.</p>
+</div>
+
+<h2 id="what-store-in-icloud-actually-does">What “Store in iCloud” actually does</h2>
+<p>In <strong>System Settings › General › Storage</strong>, <strong>Store in iCloud</strong> turns on two things:</p>
+<ul>
+<li><strong>Desktop &amp; Documents Folders</strong> sync to iCloud Drive.</li>
+<li><strong>Optimize Mac Storage</strong> lets macOS remove the local copy of files you haven't opened in a while, leaving a placeholder. The file downloads again when you open it.</li>
+</ul>
+<p>Photos has its own <strong>Optimize Mac Storage</strong> setting for iCloud Photos, which keeps smaller versions on the Mac and the originals in iCloud.</p>
+<p>Both only help with <em>your files</em>: documents, desktop clutter and photos. And they only free space once those files are in iCloud, which means your iCloud plan has to be big enough to hold them.</p>
+
+<h2 id="what-icloud-can-t-help-with">What iCloud can't help with</h2>
+<p>On a typical Mac with a full disk, most of the space is in places iCloud doesn't touch:</p>
+<div class="table"><table>
+<tr><th>Space hog</th><th>Moves to iCloud?</th><th>Free fix</th></tr>
+<tr><td>App caches in <code>~/Library/Caches</code></td><td>No</td><td>Disposable; clear them</td></tr>
+<tr><td>iPhone and iPad backups on the Mac</td><td>No</td><td>Delete old ones, or back up the phone to iCloud instead</td></tr>
+<tr><td>Apps and their data</td><td>No</td><td>Uninstall what you don't use</td></tr>
+<tr><td>Messages attachments</td><td>Only with Messages in iCloud</td><td>Keep messages for 1 year instead of forever</td></tr>
+<tr><td>Xcode DerivedData and simulators</td><td>No</td><td><a href="/guides/clear-xcode-deriveddata/">Clear them</a>; they rebuild</td></tr>
+<tr><td>node_modules and virtual environments</td><td>Shouldn't</td><td><a href="/guides/delete-node-modules/">Delete stale ones</a>; reinstall in seconds</td></tr>
+<tr><td>Docker's disk image</td><td>No</td><td><a href="/guides/shrink-docker-raw/">Prune it</a></td></tr>
+<tr><td>Local AI models</td><td>No</td><td><a href="/guides/remove-local-ai-models/">Remove unused ones</a>; re-download later</td></tr>
+<tr><td>Old installers and zips in Downloads</td><td>Not by default</td><td>Delete them</td></tr>
+</table></div>
+<p>If that's where your space is, a bigger iCloud plan won't change the number in Storage settings at all.</p>
+
+<h2 id="paying-to-store-junk">Paying to store junk</h2>
+<p>Even for files iCloud <em>can</em> hold, it's worth asking what they are. Uploading a Downloads folder full of old installers, or a Documents folder full of exported videos you'll never watch, means paying every month to keep things you'd delete if you looked at them. Clean first; then you'll know how much space your real files need, and whether the plan you have is already enough.</p>
+
+<h2 id="if-you-write-code-keep-projects-out-of-icloud-drive">If you write code: keep projects out of iCloud Drive</h2>
+<p>If Desktop &amp; Documents sync is on and your projects live in <code>~/Documents</code>, iCloud tries to sync every node_modules, build folder and <code>.git</code> directory. That's tens of thousands of small files, which uses iCloud space, slows syncing to a crawl, and can leave git repositories in a confused state when files sync mid-operation.</p>
+<ul>
+<li>Best: keep code in a folder iCloud doesn't sync, such as <code>~/code</code> or <code>~/Developer</code>. Use git to sync projects between Macs.</li>
+<li>If a project must stay in Documents, iCloud Drive skips any folder whose name ends in <code>.nosync</code>. Tools expect <code>node_modules</code> by its usual name, so this needs a symlink and gets fiddly; moving the project is simpler.</li>
+</ul>
+
+<h2 id="free-alternatives-to-more-icloud">Free alternatives to more iCloud</h2>
+<ol>
+<li><strong>Clean the junk.</strong> Work through <a href="/guides/how-to-free-up-space-on-mac/">the full checklist</a>. Most Macs get back tens of gigabytes.</li>
+<li><strong>Use an external drive</strong> for big media you rarely open: video projects, raw photo archives, old VMs. A one-time purchase, and it doubles as a Time Machine drive.</li>
+<li><strong>Move iPhone backups off the Mac.</strong> Back up to an external drive (or to iCloud, if your plan already has room) and delete the local copies.</li>
+</ol>
+
+<h2 id="when-icloud-is-worth-it">When iCloud is worth it</h2>
+<p>None of this is anti-iCloud. If you've cleaned up and your remaining files are genuinely yours (photos, documents, projects you're working on) and they don't fit, more iCloud storage is a sensible way to keep them safe and available on every device. Just make it a decision about your files, not a reaction to a full disk.</p>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup's scan is free and shows how much of your disk is reclaimable junk, before you spend anything on iCloud or on Tossup itself. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>Does buying more iCloud storage free up space on my Mac?</summary><p>Only if you also turn on Optimize Mac Storage, and only for files iCloud can hold: Desktop and Documents files and photos. It doesn't help with caches, apps, iPhone backups, developer folders or Docker, which are often the biggest items.</p></details><details><summary>What does Optimize Mac Storage do?</summary><p>It lets macOS remove local copies of iCloud Drive files you haven't opened recently, keeping a placeholder that downloads the file when you open it. Photos has a separate setting that keeps smaller versions of photos on the Mac.</p></details><details><summary>Should I keep code projects in iCloud Drive?</summary><p>It's best not to. iCloud tries to sync node_modules, build output and .git folders, which wastes space, slows syncing and can confuse git. Keep code in a non-synced folder and use git.</p></details><details><summary>How do I free up space on my Mac for free?</summary><p>Empty the Trash, delete old installers and iPhone backups, uninstall unused apps, clear caches, and if you write code, clear Xcode DerivedData, stale node_modules and Docker images.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/how-to-free-up-space-on-mac/"><small>Guide · Start here</small><b>How to free up space on your Mac: the complete checklist</b><span>Every place space hides on a Mac, quickest wins first, with what&#x27;s safe to delete.</span></a><a class="card-link" href="/guides/reduce-system-data-mac/"><small>Guide · Storage</small><b>What is System Data on a Mac, and how do you reduce it?</b><span>What&#x27;s inside the gray System Data bar, and how to clear each part safely.</span></a><a class="card-link" href="/guides/find-large-files-mac/"><small>Guide · Storage</small><b>How to find large files on your Mac</b><span>Find the biggest files with Storage settings, a Finder search, or a Terminal one-liner.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/compare/">Compare</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
