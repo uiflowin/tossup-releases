@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the disk space goes on a developer&#x27;s Mac | Tossup</title>
+<meta name="description" content="System Data and &#x27;Other&#x27; hide the real culprits on a developer&#x27;s Mac: node_modules, Xcode, Docker, local AI models, package caches and agent worktrees. A map of where the space goes and how to check each.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/">
+<meta property="og:title" content="Where the disk space goes on a developer&#x27;s Mac | Tossup">
+<meta property="og:description" content="System Data and &#x27;Other&#x27; hide the real culprits on a developer&#x27;s Mac: node_modules, Xcode, Docker, local AI models, package caches and agent worktrees. A map of where the space goes and how to check each.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where the disk space goes on a developer&#x27;s Mac | Tossup">
+<meta name="twitter:description" content="System Data and &#x27;Other&#x27; hide the real culprits on a developer&#x27;s Mac: node_modules, Xcode, Docker, local AI models, package caches and agent worktrees. A map of where the space goes and how to check each.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Where the disk space goes on a developer's Mac", "description": "System Data and 'Other' hide the real culprits on a developer's Mac: node_modules, Xcode, Docker, local AI models, package caches and agent worktrees. A map of where the space goes and how to check each.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["macOS System Data", "macOS disk space", "developer tools"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tossup.uiflow.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Where the disk space goes on a developer's Mac", "item": "https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/"}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/">Guides</a><a href="/blog/" aria-current="page">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/blog/">Blog</a></div>
+  <div class="kicker">Blog</div>
+  <h1>Where the disk space goes on a developer's Mac</h1>
+  <p class="dek">Storage settings says “System Data: 140 GB” and stops there. On a Mac used for building software, most of that is a handful of tool folders you can measure in a minute. Here's the map.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>2 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#measure-the-usual-suspects-in-one-go">Measure the usual suspects in one go</a></li><li><a href="#the-map">The map</a></li><li><a href="#finding-what-s-spread-across-projects">Finding what&#x27;s spread across projects</a></li><li><a href="#why-system-data-is-so-vague">Why “System Data” is so vague</a></li><li><a href="#a-sensible-order">A sensible order</a></li></ol></div>
+  
+<p>Open <strong>System Settings › General › Storage</strong> on a developer's Mac and you'll usually see a big gray bar labelled <strong>System Data</strong> or <strong>Developer</strong>. macOS files everything it can't put in a tidy category there: caches, virtual machine disks, hidden folders in your home directory. It's accurate, and not very helpful.</p>
+<p>The good news is that on a Mac used for software work, the space almost always comes from the same few places. Each one is easy to measure.</p>
+
+<h2 id="measure-the-usual-suspects-in-one-go">Measure the usual suspects in one go</h2>
+<p>Paste this into Terminal. It prints each location's size, smallest first, and silently skips the ones you don't have:</p>
+<pre><code>du -sh ~/Library/Developer/Xcode/DerivedData ~/Library/Developer/CoreSimulator \
+  ~/Library/Developer/Xcode/Archives "$HOME/Library/Developer/Xcode/iOS DeviceSupport" \
+  ~/Library/Containers/com.docker.docker ~/.ollama ~/.cache/huggingface ~/.lmstudio \
+  ~/.npm ~/Library/pnpm ~/Library/Caches ~/.gradle ~/.cargo ~/Downloads 2>/dev/null | sort -h</code></pre>
+<p>node_modules and virtual environments are spread across your projects, so they need their own search (below).</p>
+
+<h2 id="the-map">The map</h2>
+<div class="table"><table>
+<tr><th>What</th><th>Typical size</th><th>Comes back by itself?</th></tr>
+<tr><td><a href="/guides/delete-node-modules/">node_modules</a> across projects</td><td>200 MB – 2 GB per project</td><td>Yes, with <code>npm install</code></td></tr>
+<tr><td><a href="/guides/clear-xcode-deriveddata/">Xcode DerivedData</a></td><td>5 – 50 GB</td><td>Yes, on the next build</td></tr>
+<tr><td><a href="/guides/clear-xcode-deriveddata/">Simulators and runtimes</a></td><td>10 – 60 GB</td><td>Re-download when needed</td></tr>
+<tr><td><a href="/guides/shrink-docker-raw/">Docker.raw</a></td><td>10 – 100 GB</td><td>Images re-pull; volumes don't</td></tr>
+<tr><td><a href="/guides/remove-local-ai-models/">Local AI models</a></td><td>4 – 40 GB each</td><td>Re-download when needed</td></tr>
+<tr><td><a href="/guides/clear-package-caches/">Package caches</a></td><td>2 – 30 GB together</td><td>Yes, on the next install</td></tr>
+<tr><td><a href="/guides/clean-up-git-worktrees/">Agent worktrees</a></td><td>A project's size each, plus its dependencies</td><td>Only what was committed</td></tr>
+<tr><td>Downloads: installers, zips, DMGs</td><td>Varies</td><td>Usually re-downloadable</td></tr>
+<tr><td>Screen recordings and videos</td><td>1 – 5 GB per long recording</td><td>No. These are yours</td></tr>
+</table></div>
+<p>The sizes are rough ranges from real machines, not promises. The useful column is the last one: most of what fills a developer's Mac is rebuildable, and that's why it's safe to clear.</p>
+
+<h2 id="finding-what-s-spread-across-projects">Finding what's spread across projects</h2>
+<p>For node_modules, Python virtual environments and framework build folders, search your projects folder (replace <code>~/code</code> with yours):</p>
+<pre><code>find ~/code \( -name node_modules -o -name .venv -o -name .next -o -name target \) -type d -prune \
+  -exec du -sh {} + 2>/dev/null | sort -h | tail -30</code></pre>
+<p>That lists the 30 biggest. A <code>target</code> folder is a Rust (or Maven) build output; <code>.next</code> is Next.js's build cache. All of them come back with a build or install.</p>
+
+<h2 id="why-system-data-is-so-vague">Why “System Data” is so vague</h2>
+<p>macOS sorts storage by file type and by which app owns a folder. Dotfolders in your home directory (<code>~/.ollama</code>, <code>~/.npm</code>, <code>~/.cache</code>), the Docker disk image and most of <code>~/Library/Developer</code> don't belong to a category it shows, so they're lumped together. Local Time Machine snapshots also count until macOS needs the space back. That's why the number can be large even when you can't find any big files in Finder.</p>
+
+<h2 id="a-sensible-order">A sensible order</h2>
+<ol>
+<li><strong>Caches first.</strong> Package caches, DerivedData and simulator caches cost nothing but a slower next build.</li>
+<li><strong>Then stale projects.</strong> node_modules and virtual environments in projects you haven't opened in a month.</li>
+<li><strong>Then the big single items.</strong> Old AI models, old simulator runtimes, unused Docker images.</li>
+<li><strong>Last, things only you can judge.</strong> Worktrees with uncommitted work, Xcode archives for shipped builds, recordings and downloads.</li>
+</ol>
+<p>That last group is why we built <a href="/">Tossup</a> the way we did: the rebuildable things go fast, and the personal ones slow you down on purpose.</p>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup finds these on your Mac and shows each one as a card, biggest first, with what it is, when you last used it, and how to get it back. Swipe left to move it to the Trash, right to keep it. ⌘Z undoes. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/clear-xcode-deriveddata/"><small>Guide · Xcode</small><b>How to clear Xcode DerivedData, simulators and caches</b><span>DerivedData, old simulators, device support and archives: what each is and which you can delete.</span></a><a class="card-link" href="/guides/delete-node-modules/"><small>Guide · JavaScript</small><b>How to find and delete every node_modules folder on your Mac</b><span>Find every node_modules across your projects, sort by size, and delete the stale ones.</span></a><a class="card-link" href="/guides/shrink-docker-raw/"><small>Guide · Docker</small><b>Docker.raw is huge. How to shrink Docker Desktop&#x27;s disk on a Mac</b><span>See what&#x27;s inside Docker&#x27;s disk image and reclaim it with prune, a lower limit or a reset.</span></a><a class="card-link" href="/guides/remove-local-ai-models/"><small>Guide · Local AI</small><b>Where local AI models hide on your Mac, and how to remove them</b><span>Find and remove downloaded models from Ollama, Hugging Face, MLX and LM Studio.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

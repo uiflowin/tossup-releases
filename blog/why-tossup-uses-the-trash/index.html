@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Tossup moves files to the Trash instead of deleting them | Tossup</title>
+<meta name="description" content="Most Mac cleaners delete in one click. Tossup moves everything to the Trash, keeps ⌘Z working, and only empties what it put there. Here&#x27;s why, and how the safety rules work.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/">
+<meta property="og:title" content="Why Tossup moves files to the Trash instead of deleting them | Tossup">
+<meta property="og:description" content="Most Mac cleaners delete in one click. Tossup moves everything to the Trash, keeps ⌘Z working, and only empties what it put there. Here&#x27;s why, and how the safety rules work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why Tossup moves files to the Trash instead of deleting them | Tossup">
+<meta name="twitter:description" content="Most Mac cleaners delete in one click. Tossup moves everything to the Trash, keeps ⌘Z working, and only empties what it put there. Here&#x27;s why, and how the safety rules work.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Tossup moves files to the Trash instead of deleting them", "description": "Most Mac cleaners delete in one click. Tossup moves everything to the Trash, keeps ⌘Z working, and only empties what it put there. Here's why, and how the safety rules work.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["Tossup", "Mac cleaner safety", "macOS Trash"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tossup.uiflow.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Why Tossup moves files to the Trash instead of deleting them", "item": "https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/"}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/">Guides</a><a href="/blog/" aria-current="page">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/blog/">Blog</a></div>
+  <div class="kicker">Blog · How Tossup works</div>
+  <h1>Why Tossup moves files to the Trash instead of deleting them</h1>
+  <p class="dek">A cleaner that deletes in one click is fast right up until it deletes the wrong thing. Tossup is built so every mistake is one keystroke from undone. Here's the reasoning, and the rules behind it.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>3 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#toss-means-trash">Toss means Trash</a></li><li><a href="#empty-only-empties-what-tossup-put-there">Empty only empties what Tossup put there</a></li><li><a href="#personal-files-ask-twice">Personal files ask twice</a></li><li><a href="#asking-the-tools-not-guessing">Asking the tools, not guessing</a></li><li><a href="#read-only-until-you-say-so">Read-only until you say so</a></li><li><a href="#the-trade-off">The trade-off</a></li></ol></div>
+  
+<p>The fastest way to free space is <code>rm -rf</code>. It's also the way people lose a week of work, a folder of family videos, or the one archive they needed to read a crash report. Most of the danger in cleaning a disk isn't in the obviously junk files. It's in the one item that looked like junk and wasn't.</p>
+<p>So Tossup is built on one idea: <strong>a mistake should cost one keystroke, not a restore from backup.</strong></p>
+
+<h2 id="toss-means-trash">Toss means Trash</h2>
+<p>When you swipe a card left, Tossup moves the item to the macOS Trash. Not a hidden staging folder, not a delete: the same Trash you already know, where you can see it in Finder and drag it back out.</p>
+<p>And <kbd>⌘Z</kbd> works. Toss the wrong card and press undo; it goes back exactly where it was. You can keep swiping without second-guessing each one, because nothing is final yet.</p>
+
+<h2 id="empty-only-empties-what-tossup-put-there">Empty only empties what Tossup put there</h2>
+<p>When you're done, you get the space back by emptying. Two details matter:</p>
+<ul>
+<li><strong>You hold the button.</strong> Emptying is a press-and-hold, not a click, so it can't happen by accident.</li>
+<li><strong>It only removes items Tossup moved.</strong> Anything else in your Trash (the file you deleted last week, the folder you're not sure about) is left alone. Tossup won't make decisions about files it didn't show you.</li>
+</ul>
+
+<h2 id="personal-files-ask-twice">Personal files ask twice</h2>
+<p>A 12 GB DerivedData folder and a 12 GB video of your kid's birthday are the same size, and not at all the same decision. Tossup labels each card:</p>
+<ul>
+<li><strong>Regenerates:</strong> things your tools rebuild on demand, like caches, node_modules and DerivedData. One swipe.</li>
+<li><strong>Worth a look:</strong> things that are probably fine but have a cost, like a Docker disk (your images go with it) or Xcode archives (they hold crash symbols).</li>
+<li><strong>Personal:</strong> videos, documents, device backups, worktrees with unsaved work. These need a second toss to confirm.</li>
+</ul>
+<p>Every card also says how you'd get the item back: <code>npm install</code>, “rebuilt on the next build”, <code>ollama pull</code>, or “this is yours, it doesn't come back.”</p>
+
+<h2 id="asking-the-tools-not-guessing">Asking the tools, not guessing</h2>
+<p>Some folders can't be judged by name. Tossup asks the tool that owns them:</p>
+<ul>
+<li><strong>Git worktrees</strong> (like the ones Claude Code leaves in <code>.claude/worktrees</code>) are checked with git. A worktree with uncommitted or untracked changes, or one git can't vouch for, moves to its own card marked Personal.</li>
+<li><strong>Running apps</strong> are respected. Tossup won't toss Docker's disk, Ollama models or LM Studio models while those apps are open and might be writing to them.</li>
+<li><strong>Group cards</strong>, like “node_modules in 23 projects”, let you untick the projects you're still working on and open any of them in Finder before deciding.</li>
+</ul>
+
+<h2 id="read-only-until-you-say-so">Read-only until you say so</h2>
+<p>Scanning only reads. There's no account, nothing leaves your Mac, and nothing moves until you swipe. That's also why scanning is free: you can see exactly what Tossup would suggest, and how much space it adds up to, before paying anything.</p>
+<p>And if you keep something, Tossup remembers. A card you swiped right on isn't suggested again.</p>
+
+<h2 id="the-trade-off">The trade-off</h2>
+<p>Using the Trash means space isn't freed until you empty. We think that's the right trade: a few seconds of holding a button in exchange for never having to explain to yourself why the folder is gone. If you're sure, emptying right after a session takes no time at all.</p>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Scan your Mac for free and see every card before you decide anything. Swipe left to toss, right to keep, ⌘Z to undo. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a><a class="card-link" href="/guides/clean-up-git-worktrees/"><small>Guide · Git</small><b>How to clean up leftover git worktrees from coding agents</b><span>Find the worktrees Claude Code and other agents leave behind, check for unsaved work, and remove them.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

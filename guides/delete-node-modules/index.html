@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find and delete node_modules folders on Mac | Tossup</title>
+<meta name="description" content="Find every node_modules folder on your Mac, see how much space each takes, and delete the ones you don&#x27;t need with one Terminal command. Plus what changes with pnpm, Yarn and Bun.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/delete-node-modules/">
+<meta property="og:title" content="How to find and delete node_modules folders on Mac | Tossup">
+<meta property="og:description" content="Find every node_modules folder on your Mac, see how much space each takes, and delete the ones you don&#x27;t need with one Terminal command. Plus what changes with pnpm, Yarn and Bun.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/delete-node-modules/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to find and delete node_modules folders on Mac | Tossup">
+<meta name="twitter:description" content="Find every node_modules folder on your Mac, see how much space each takes, and delete the ones you don&#x27;t need with one Terminal command. Plus what changes with pnpm, Yarn and Bun.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to find and delete every node_modules folder on your Mac", "description": "Find every node_modules folder on your Mac, see how much space each takes, and delete the ones you don't need with one Terminal command. Plus what changes with pnpm, Yarn and Bun.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/delete-node-modules/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["node_modules", "npm", "pnpm", "Yarn", "macOS disk space"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to find and delete every node_modules folder on your Mac", "item": "https://tossup.uiflow.in/guides/delete-node-modules/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to delete node_modules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It only contains packages downloaded from the registry. Your code, package.json and lockfile are untouched, and running npm install (or pnpm, yarn or bun install) recreates it."}}, {"@type": "Question", "name": "How do I delete all node_modules folders at once on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Run find ~/code -name node_modules -type d -prune -exec rm -rf {} + replacing ~/code with your projects folder. Run it without the -exec part first to list what will be removed."}}, {"@type": "Question", "name": "Why is deleting node_modules so slow?", "acceptedAnswer": {"@type": "Answer", "text": "A node_modules folder can contain tens of thousands of small files, and the file system has to remove each one. rm -rf in Terminal is much faster than dragging the folder to the Trash in Finder."}}, {"@type": "Question", "name": "Does deleting node_modules free space with pnpm?", "acceptedAnswer": {"@type": "Answer", "text": "Less than you'd expect, because pnpm links packages from a shared store. Run pnpm store prune afterwards to remove packages no project uses anymore."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · JavaScript</div>
+  <h1>How to find and delete every node_modules folder on your Mac</h1>
+  <p class="dek">Every JavaScript project you've ever cloned keeps its own node_modules, and they never clean themselves up. Here's how to find them all, see what each costs, and get the space back.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>3 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#why-node-modules-gets-so-big">Why node_modules gets so big</a></li><li><a href="#find-every-node-modules-folder">Find every node_modules folder</a></li><li><a href="#delete-them">Delete them</a></li><li><a href="#getting-one-back">Getting one back</a></li><li><a href="#pnpm-yarn-and-bun-are-different">pnpm, Yarn and Bun are different</a></li><li><a href="#keep-it-from-coming-back">Keep it from coming back</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>List every node_modules under your code folder with its size, largest last:</p>
+<pre><code>find ~/code -name node_modules -type d -prune -exec du -sh {} + 2>/dev/null | sort -h</code></pre>
+<p>Delete the ones you don't need. You can always get one back with <code>npm install</code> in that project.</p>
+</div>
+
+<h2 id="why-node-modules-gets-so-big">Why node_modules gets so big</h2>
+<p>npm and Yarn install a full copy of every dependency into each project. Two projects that both use React, TypeScript and a bundler each keep their own copy. A single modern web app often needs a few hundred megabytes; a monorepo or an Electron app can need a few gigabytes. Multiply by every project you've cloned to try something, and it adds up quickly.</p>
+<p>Deleting node_modules is safe. It only holds downloaded packages. Your code, <code>package.json</code> and lockfile stay in the project, and one install command rebuilds the folder exactly.</p>
+
+<h2 id="find-every-node-modules-folder">Find every node_modules folder</h2>
+<p>Replace <code>~/code</code> with wherever you keep projects. Searching your whole home folder works too, but takes longer:</p>
+<pre><code>find ~ -name node_modules -type d -prune 2>/dev/null</code></pre>
+<p>The <code>-prune</code> flag matters. Without it, <code>find</code> also descends into each node_modules and lists the nested node_modules folders inside packages, which you don't want to delete separately.</p>
+
+<h3>See how big each one is</h3>
+<pre><code>find ~/code -name node_modules -type d -prune -exec du -sh {} + 2>/dev/null | sort -h</code></pre>
+<p>And the total across all of them:</p>
+<pre><code>find ~/code -name node_modules -type d -prune -exec du -sk {} + 2>/dev/null | awk '{s+=$1} END {printf "%.1f GB\n", s/1048576}'</code></pre>
+
+<h2 id="delete-them">Delete them</h2>
+<p>For a single project, just remove the folder:</p>
+<pre><code>rm -rf ~/code/old-project/node_modules</code></pre>
+<p>To delete every node_modules under a folder at once:</p>
+<pre><code>find ~/code -name node_modules -type d -prune -exec rm -rf {} +</code></pre>
+<div class="note warn"><p>This deletes immediately; it doesn't go to the Trash. Run the listing command first and check what it matches. Don't run it on your whole home folder: some apps ship their own node_modules inside <code>~/Library</code>, and deleting those can break them.</p></div>
+
+<h3>Only projects you haven't touched in a while</h3>
+<p>Usually you want to keep node_modules for what you're working on now. This deletes only those whose project folder hasn't changed in 30 days:</p>
+<pre><code>find ~/code -name node_modules -type d -prune -mtime +30 -exec rm -rf {} +</code></pre>
+<p><code>-mtime</code> looks at the node_modules folder's own modification time, which changes whenever you install or remove a package. It's a good approximation of "last worked on".</p>
+
+<h3>Interactive: npkill</h3>
+<p>If you'd rather pick from a list, <a href="https://github.com/voidcosmos/npkill">npkill</a> scans a folder and lets you delete node_modules one at a time with the keyboard:</p>
+<pre><code>npx npkill --directory ~/code</code></pre>
+
+<h2 id="getting-one-back">Getting one back</h2>
+<p>Run the install command for that project's package manager. The lockfile makes sure you get the same versions:</p>
+<div class="table"><table>
+<tr><th>Lockfile in the project</th><th>Command</th></tr>
+<tr><td><code>package-lock.json</code></td><td><code>npm ci</code> (or <code>npm install</code>)</td></tr>
+<tr><td><code>pnpm-lock.yaml</code></td><td><code>pnpm install</code></td></tr>
+<tr><td><code>yarn.lock</code></td><td><code>yarn install</code></td></tr>
+<tr><td><code>bun.lock</code> or <code>bun.lockb</code></td><td><code>bun install</code></td></tr>
+</table></div>
+
+<h2 id="pnpm-yarn-and-bun-are-different">pnpm, Yarn and Bun are different</h2>
+<ul>
+<li><strong>pnpm</strong> keeps one shared store (on a Mac, usually <code>~/Library/pnpm/store</code>) and links packages into each project. Deleting a pnpm project's node_modules frees less than the folder size suggests. To reclaim the shared space, run <code>pnpm store prune</code> after deleting old projects.</li>
+<li><strong>Yarn Plug'n'Play</strong> (Yarn 2 and later, by default) doesn't create node_modules at all. Packages sit as zip files in <code>.yarn/cache</code> inside the project, or in a global cache.</li>
+<li><strong>Bun</strong> creates node_modules like npm, but installs from its global cache in <code>~/.bun/install/cache</code>, which you can clear separately.</li>
+</ul>
+<p>Those global caches are covered in <a href="/guides/clear-package-caches/">clearing package manager caches</a>.</p>
+
+<h2 id="keep-it-from-coming-back">Keep it from coming back</h2>
+<ul>
+<li>Delete node_modules when you archive or finish with a project, not just when the disk fills up.</li>
+<li>For projects you only clone to read, skip the install entirely.</li>
+<li>Exclude your code folder from Time Machine in <strong>System Settings › General › Time Machine › Options</strong>, or at least the node_modules inside it, so backups don't copy thousands of package files.</li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup finds every node_modules folder in your projects and groups them on one card, biggest first, with when you last touched each project. Untick the projects you're still working on, open any of them in Finder, and toss the rest. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>Is it safe to delete node_modules?</summary><p>Yes. It only contains packages downloaded from the registry. Your code, package.json and lockfile are untouched, and running npm install (or pnpm, yarn or bun install) recreates it.</p></details><details><summary>How do I delete all node_modules folders at once on a Mac?</summary><p>Run find ~/code -name node_modules -type d -prune -exec rm -rf {} + replacing ~/code with your projects folder. Run it without the -exec part first to list what will be removed.</p></details><details><summary>Why is deleting node_modules so slow?</summary><p>A node_modules folder can contain tens of thousands of small files, and the file system has to remove each one. rm -rf in Terminal is much faster than dragging the folder to the Trash in Finder.</p></details><details><summary>Does deleting node_modules free space with pnpm?</summary><p>Less than you'd expect, because pnpm links packages from a shared store. Run pnpm store prune afterwards to remove packages no project uses anymore.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/clear-package-caches/"><small>Guide · Cheat sheet</small><b>How to clear every package manager cache on your Mac</b><span>Where npm, pnpm, Yarn, Bun, pip, uv, Cargo, Gradle, CocoaPods, Swift PM and Homebrew keep caches, and how to clear each.</span></a><a class="card-link" href="/guides/clear-xcode-deriveddata/"><small>Guide · Xcode</small><b>How to clear Xcode DerivedData, simulators and caches</b><span>DerivedData, old simulators, device support and archives: what each is and which you can delete.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

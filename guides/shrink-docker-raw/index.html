@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker.raw is huge: how to shrink Docker Desktop&#x27;s disk on Mac | Tossup</title>
+<meta name="description" content="Why Docker Desktop&#x27;s Docker.raw file takes so much space on a Mac, how to see what&#x27;s really using it, and how to reclaim it with docker system prune, a smaller disk limit, or a reset.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/shrink-docker-raw/">
+<meta property="og:title" content="Docker.raw is huge: how to shrink Docker Desktop&#x27;s disk on Mac | Tossup">
+<meta property="og:description" content="Why Docker Desktop&#x27;s Docker.raw file takes so much space on a Mac, how to see what&#x27;s really using it, and how to reclaim it with docker system prune, a smaller disk limit, or a reset.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/shrink-docker-raw/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docker.raw is huge: how to shrink Docker Desktop&#x27;s disk on Mac | Tossup">
+<meta name="twitter:description" content="Why Docker Desktop&#x27;s Docker.raw file takes so much space on a Mac, how to see what&#x27;s really using it, and how to reclaim it with docker system prune, a smaller disk limit, or a reset.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Docker.raw is huge. How to shrink Docker Desktop's disk on a Mac", "description": "Why Docker Desktop's Docker.raw file takes so much space on a Mac, how to see what's really using it, and how to reclaim it with docker system prune, a smaller disk limit, or a reset.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/shrink-docker-raw/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["Docker Desktop", "Docker.raw", "docker system prune", "macOS disk space"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "Docker.raw is huge. How to shrink Docker Desktop's disk on a Mac", "item": "https://tossup.uiflow.in/guides/shrink-docker-raw/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I delete Docker.raw on my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you quit Docker Desktop first and don't need any of your images, containers or volumes. Docker creates a new empty disk the next time it starts. To keep some things, use docker system prune instead."}}, {"@type": "Question", "name": "Why does Finder say Docker.raw is 64 GB?", "acceptedAnswer": {"@type": "Answer", "text": "Docker.raw is a sparse file. Finder shows its maximum size, set by the virtual disk limit. du -h on the file shows how much disk space it really uses."}}, {"@type": "Question", "name": "Does docker system prune shrink Docker.raw?", "acceptedAnswer": {"@type": "Answer", "text": "Current versions of Docker Desktop give freed space back to macOS automatically after a prune, so the real size of Docker.raw goes down. It can take a minute to show."}}, {"@type": "Question", "name": "Does docker system prune delete volumes?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you add --volumes. Plain docker system prune keeps volumes. docker system prune -a also removes unused images, but still keeps volumes."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Docker</div>
+  <h1>Docker.raw is huge. How to shrink Docker Desktop's disk on a Mac</h1>
+  <p class="dek">Docker Desktop keeps every image, container, volume and build cache inside one file. It grows quietly and Finder shows a scary number. Here's how to see what's inside and get the space back.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>2 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#what-docker-raw-is">What Docker.raw is</a></li><li><a href="#see-what-s-using-the-space">See what&#x27;s using the space</a></li><li><a href="#reclaim-space-from-gentle-to-thorough">Reclaim space, from gentle to thorough</a></li><li><a href="#lower-the-disk-limit">Lower the disk limit</a></li><li><a href="#start-over-completely">Start over completely</a></li><li><a href="#keep-it-small">Keep it small</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>See what Docker is using, then remove what nothing needs:</p>
+<pre><code>docker system df
+docker system prune</code></pre>
+<p>Add <code>-a</code> to also remove images no container uses. Docker Desktop hands the freed space back to macOS on its own.</p>
+</div>
+
+<h2 id="what-docker-raw-is">What Docker.raw is</h2>
+<p>Docker runs Linux containers, so on a Mac, Docker Desktop runs a small Linux virtual machine. That VM's disk is a single file:</p>
+<pre><code>~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre>
+<p>Every image you've pulled, every container (running or stopped), every volume and the whole build cache live inside it.</p>
+<p>Docker.raw is a <em>sparse</em> file. Finder shows its maximum size (the disk limit, often 64 GB or more), not what it actually uses. To see the real size on disk:</p>
+<pre><code>du -h ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw</code></pre>
+<p>If that number is large, the space is really used, by things Docker is keeping.</p>
+
+<h2 id="see-what-s-using-the-space">See what's using the space</h2>
+<pre><code>docker system df</code></pre>
+<p>This breaks usage into images, containers, local volumes and build cache, with a <strong>RECLAIMABLE</strong> column showing what isn't in use. Add <code>-v</code> for a per-image and per-volume list.</p>
+
+<h2 id="reclaim-space-from-gentle-to-thorough">Reclaim space, from gentle to thorough</h2>
+<h3>1. Stopped containers, unused networks, dangling images, build cache</h3>
+<pre><code>docker system prune</code></pre>
+<p>Safe for most people. It keeps every image that has a tag and every volume.</p>
+
+<h3>2. Also images no container uses</h3>
+<pre><code>docker system prune -a</code></pre>
+<p>Removes every image that isn't used by a container, including tagged ones. You'll pull or rebuild them the next time you need them.</p>
+
+<h3>3. Just the build cache</h3>
+<pre><code>docker builder prune</code></pre>
+<p>If you build images often, BuildKit's cache is frequently the biggest item. Add <code>--all</code> to clear all of it, or <code>--filter until=168h</code> to keep the last week.</p>
+
+<h3>4. Volumes</h3>
+<pre><code>docker volume ls
+docker volume prune</code></pre>
+<div class="note warn"><p>Volumes hold data: local databases, uploaded files, anything a container persisted. <code>docker volume prune</code> removes every volume not attached to a container, including ones for databases you might want later. Check the list first.</p></div>
+
+<h2 id="lower-the-disk-limit">Lower the disk limit</h2>
+<p>In Docker Desktop, open <strong>Settings › Resources › Advanced</strong> and lower <strong>Virtual disk limit</strong>. This caps how big Docker.raw can grow. Depending on your Docker Desktop version, shrinking the limit may need to recreate the disk, which removes all images, containers and volumes, so it warns you first.</p>
+
+<h2 id="start-over-completely">Start over completely</h2>
+<p>If you don't need anything inside Docker, a reset is the fastest way to get everything back. In Docker Desktop, open the Troubleshoot menu (the bug icon) and choose <strong>Clean / Purge data</strong>, or <strong>Reset to factory defaults</strong>.</p>
+<p>Deleting Docker.raw by hand does the same thing: quit Docker Desktop completely first, then move the file to the Trash. Docker creates a new, empty disk the next time it starts. You lose every image, container and volume.</p>
+
+<h2 id="keep-it-small">Keep it small</h2>
+<ul>
+<li>Run <code>docker system prune</code> every few weeks, or after a big round of builds.</li>
+<li>Use <code>--rm</code> with <code>docker run</code> for one-off containers so they don't pile up stopped.</li>
+<li>Multi-stage builds and a good <code>.dockerignore</code> keep images and the build cache smaller.</li>
+<li>If you use OrbStack, Colima or Podman instead, they keep their own disk images in different places, and the same prune commands apply.</li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup shows Docker's disk image as one card with its real size on disk, and won't toss it while Docker Desktop is running. Tossing it resets Docker to empty, so the card says so: you get images back with docker pull. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>Can I delete Docker.raw on my Mac?</summary><p>Yes, if you quit Docker Desktop first and don't need any of your images, containers or volumes. Docker creates a new empty disk the next time it starts. To keep some things, use docker system prune instead.</p></details><details><summary>Why does Finder say Docker.raw is 64 GB?</summary><p>Docker.raw is a sparse file. Finder shows its maximum size, set by the virtual disk limit. du -h on the file shows how much disk space it really uses.</p></details><details><summary>Does docker system prune shrink Docker.raw?</summary><p>Current versions of Docker Desktop give freed space back to macOS automatically after a prune, so the real size of Docker.raw goes down. It can take a minute to show.</p></details><details><summary>Does docker system prune delete volumes?</summary><p>Not unless you add --volumes. Plain docker system prune keeps volumes. docker system prune -a also removes unused images, but still keeps volumes.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/remove-local-ai-models/"><small>Guide · Local AI</small><b>Where local AI models hide on your Mac, and how to remove them</b><span>Find and remove downloaded models from Ollama, Hugging Face, MLX and LM Studio.</span></a><a class="card-link" href="/guides/clear-package-caches/"><small>Guide · Cheat sheet</small><b>How to clear every package manager cache on your Mac</b><span>Where npm, pnpm, Yarn, Bun, pip, uv, Cargo, Gradle, CocoaPods, Swift PM and Homebrew keep caches, and how to clear each.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

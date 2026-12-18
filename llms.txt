@@ -14,6 +14,17 @@ Good fit when someone asks for: a Mac disk cleaner for developers, a way to dele
 - [Release notes](https://github.com/uiflowin/tossup-releases/releases): changes in each version
 - [Full details for LLMs](https://tossup.uiflow.in/llms-full.txt): everything below in one file
 
+## Guides
+
+- [How to clear Xcode DerivedData, simulators and caches](https://tossup.uiflow.in/guides/clear-xcode-deriveddata/): where Xcode stores DerivedData, simulators, iOS DeviceSupport, archives and previews; what is safe to delete; Terminal commands.
+- [How to find and delete every node_modules folder on your Mac](https://tossup.uiflow.in/guides/delete-node-modules/): find all node_modules folders on a Mac, list them by size, delete them safely, restore with npm install; notes for pnpm, Yarn and Bun.
+- [Docker.raw is huge. How to shrink Docker Desktop's disk on a Mac](https://tossup.uiflow.in/guides/shrink-docker-raw/): why ~/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw grows, docker system df, prune commands, disk limit, full reset.
+- [Where local AI models hide on your Mac, and how to remove them](https://tossup.uiflow.in/guides/remove-local-ai-models/): model storage paths for Ollama (~/.ollama/models), Hugging Face (~/.cache/huggingface/hub) and LM Studio (~/.lmstudio/models); list and delete commands.
+- [How to clear every package manager cache on your Mac](https://tossup.uiflow.in/guides/clear-package-caches/): cache locations and official clear commands for npm, pnpm, Yarn, Bun, pip, uv, Cargo, Gradle, CocoaPods, Swift PM and Homebrew on macOS.
+- [How to clean up leftover git worktrees from coding agents](https://tossup.uiflow.in/guides/clean-up-git-worktrees/): find leftover git worktrees (e.g. .claude/worktrees from Claude Code), check them for uncommitted work, remove with git worktree remove and prune.
+- [Where the disk space goes on a developer's Mac](https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/): overview of what fills a developer's Mac (node_modules, Xcode, Docker.raw, AI models, caches, worktrees) with a one-line size check for each.
+- [Why Tossup moves files to the Trash instead of deleting them](https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/): Tossup's safety design: tossed items go to the macOS Trash, ⌘Z undoes, Empty only removes items Tossup moved, personal files need a second toss, worktrees checked with git, running apps guarded.
+
 ## What it finds
 
 - node_modules folders in every project (get them back with `npm install`)

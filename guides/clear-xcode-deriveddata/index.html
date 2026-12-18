@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clear Xcode DerivedData, simulators and caches on Mac | Tossup</title>
+<meta name="description" content="Where Xcode keeps DerivedData, simulators, device support files and archives on your Mac, how big they get, which are safe to delete, and the exact Terminal commands.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/clear-xcode-deriveddata/">
+<meta property="og:title" content="How to clear Xcode DerivedData, simulators and caches on Mac | Tossup">
+<meta property="og:description" content="Where Xcode keeps DerivedData, simulators, device support files and archives on your Mac, how big they get, which are safe to delete, and the exact Terminal commands.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/clear-xcode-deriveddata/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to clear Xcode DerivedData, simulators and caches on Mac | Tossup">
+<meta name="twitter:description" content="Where Xcode keeps DerivedData, simulators, device support files and archives on your Mac, how big they get, which are safe to delete, and the exact Terminal commands.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to clear Xcode DerivedData, simulators and caches", "description": "Where Xcode keeps DerivedData, simulators, device support files and archives on your Mac, how big they get, which are safe to delete, and the exact Terminal commands.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/clear-xcode-deriveddata/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["Xcode", "DerivedData", "iOS Simulator", "macOS disk space"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to clear Xcode DerivedData, simulators and caches", "item": "https://tossup.uiflow.in/guides/clear-xcode-deriveddata/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to delete DerivedData?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DerivedData only holds build products, indexes and logs that Xcode generates from your projects. Quit Xcode, delete it, and the next build recreates what it needs. That first build will take longer."}}, {"@type": "Question", "name": "Will deleting DerivedData delete my code?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your source code lives in your project folders, not in DerivedData."}}, {"@type": "Question", "name": "Why does DerivedData keep growing back?", "acceptedAnswer": {"@type": "Answer", "text": "Every build and every index writes into it, for every project you open. Clearing it is a periodic chore, not a one-time fix."}}, {"@type": "Question", "name": "What's the difference between Clean Build Folder and deleting DerivedData?", "acceptedAnswer": {"@type": "Answer", "text": "Clean Build Folder clears the build products for the current project. Deleting the DerivedData folder clears every project at once, including indexes and logs."}}, {"@type": "Question", "name": "Can I delete the iOS DeviceSupport folder?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It only holds debug symbols copied from your devices. Xcode copies them again when you next connect a device on that iOS version."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Xcode</div>
+  <h1>How to clear Xcode DerivedData, simulators and caches</h1>
+  <p class="dek">Xcode quietly writes build products, simulator images and device symbols into your Library folder. Most of it rebuilds itself. Here's what each folder is, what's safe to delete, and how.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>3 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#see-what-xcode-is-using">See what Xcode is using</a></li><li><a href="#clear-deriveddata">Clear DerivedData</a></li><li><a href="#remove-simulators-you-don-t-use">Remove simulators you don&#x27;t use</a></li><li><a href="#clear-simulator-caches-and-swiftui-previews">Clear simulator caches and SwiftUI previews</a></li><li><a href="#trim-ios-devicesupport">Trim iOS DeviceSupport</a></li><li><a href="#be-careful-with-archives">Be careful with Archives</a></li><li><a href="#what-not-to-delete">What not to delete</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>Quit Xcode, then delete DerivedData. Xcode rebuilds it on the next build, which will be slower once.</p>
+<pre><code>rm -rf ~/Library/Developer/Xcode/DerivedData</code></pre>
+<p>Then remove simulators for runtimes you no longer have:</p>
+<pre><code>xcrun simctl delete unavailable</code></pre>
+</div>
+
+<h2 id="see-what-xcode-is-using">See what Xcode is using</h2>
+<p>Almost everything lives under <code>~/Library/Developer</code>. This lists each folder by size, smallest first:</p>
+<pre><code>du -sh ~/Library/Developer/*/ ~/Library/Developer/Xcode/*/ 2>/dev/null | sort -h</code></pre>
+<p>The ones that usually matter:</p>
+<div class="table"><table>
+<tr><th>Folder</th><th>What it is</th><th>Safe to delete?</th></tr>
+<tr><td><code>Xcode/DerivedData</code></td><td>Build products, indexes and logs for every project you've opened</td><td>Yes. Rebuilt on the next build</td></tr>
+<tr><td><code>CoreSimulator/Devices</code></td><td>Every simulator you've created, with its apps and data</td><td>Delete the ones you don't use (below)</td></tr>
+<tr><td><code>CoreSimulator/Caches</code></td><td>Simulator dyld and runtime caches</td><td>Yes. Recreated when a simulator boots</td></tr>
+<tr><td><code>Xcode/iOS DeviceSupport</code></td><td>Debug symbols copied from each iOS version of each device you've plugged in</td><td>Yes for old iOS versions. Recopied when you connect a device</td></tr>
+<tr><td><code>Xcode/Archives</code></td><td>Builds you archived for TestFlight or the App Store, with their dSYMs</td><td>Only builds you no longer support (see below)</td></tr>
+<tr><td><code>Xcode/UserData/Previews</code></td><td>SwiftUI preview simulators</td><td>Yes. Recreated when you open a preview</td></tr>
+</table></div>
+<p>Simulator runtimes (the iOS, watchOS and visionOS system images) are stored separately by the system and are often the largest item of all. They are managed with <code>simctl runtime</code>, not by deleting folders.</p>
+
+<h2 id="clear-deriveddata">Clear DerivedData</h2>
+<p>DerivedData is safe to delete at any time Xcode isn't building. Nothing in it is source code; it's what Xcode produces from your source. Quit Xcode first so it doesn't write into the folder while you remove it:</p>
+<pre><code>rm -rf ~/Library/Developer/Xcode/DerivedData</code></pre>
+<p>To clear one project only, use <strong>Product › Clean Build Folder</strong> (⇧⌘K) in Xcode, or delete that project's folder inside DerivedData. Folder names start with the project name, followed by a random suffix.</p>
+<p>If you moved DerivedData somewhere else, Xcode shows the location in <strong>Settings › Locations</strong>. Click the small arrow next to the path to open it in Finder.</p>
+
+<h2 id="remove-simulators-you-don-t-use">Remove simulators you don't use</h2>
+<p>Each simulator device keeps its own copy of installed apps and data. After a few Xcode updates you can have dozens. Start with devices whose runtime is gone:</p>
+<pre><code>xcrun simctl delete unavailable</code></pre>
+<p>List the rest and delete any you don't need by name or UDID:</p>
+<pre><code>xcrun simctl list devices
+xcrun simctl delete "iPhone 14 Pro"</code></pre>
+<p>To keep a device but wipe its apps and data, use <code>xcrun simctl erase &lt;UDID&gt;</code>, or <code>xcrun simctl erase all</code> with every simulator shut down.</p>
+
+<h3>Remove old simulator runtimes</h3>
+<p>Runtimes are the big ones, often several gigabytes each. List them, then delete the versions you no longer test against:</p>
+<pre><code>xcrun simctl runtime list
+xcrun simctl runtime delete &lt;runtime-identifier&gt;</code></pre>
+<p>You can do the same in Xcode under <strong>Settings › Components</strong> (called <strong>Platforms</strong> in older versions): select a runtime and press the minus button.</p>
+
+<h2 id="clear-simulator-caches-and-swiftui-previews">Clear simulator caches and SwiftUI previews</h2>
+<pre><code>rm -rf ~/Library/Developer/CoreSimulator/Caches/*
+xcrun simctl --set previews delete all</code></pre>
+<p>Both come back on their own the next time you boot a simulator or open a preview.</p>
+
+<h2 id="trim-ios-devicesupport">Trim iOS DeviceSupport</h2>
+<p>Every time you connect a device running a new iOS version, Xcode copies its debug symbols into <code>~/Library/Developer/Xcode/iOS DeviceSupport</code>, one folder per version. Old versions stay forever. Delete the folders for iOS versions none of your devices run anymore. If you delete one you still need, Xcode copies it again the next time you connect that device, which takes a few minutes.</p>
+<pre><code>ls -1 ~/Library/Developer/Xcode/iOS\ DeviceSupport</code></pre>
+<p>There are matching folders for watchOS, tvOS and visionOS if you develop for them.</p>
+
+<h2 id="be-careful-with-archives">Be careful with Archives</h2>
+<p>Archives are the one Xcode folder you shouldn't clear blindly. Each archive holds the dSYM files that turn a crash report from a shipped build into readable function names. If you delete the archive for a version people still use, its crash reports become much harder to read.</p>
+<div class="note warn"><p>Before deleting an archive, make sure its dSYMs are uploaded to your crash reporter, or that the version is no longer in use. Then delete old archives from Xcode's <strong>Organizer › Archives</strong>, or from <code>~/Library/Developer/Xcode/Archives</code> in Finder.</p></div>
+
+<h2 id="what-not-to-delete">What not to delete</h2>
+<ul>
+<li><code>~/Library/Developer/Xcode/UserData</code> (other than <code>Previews</code>) holds your key bindings, code snippets, themes and breakpoints.</li>
+<li><code>/Applications/Xcode.app</code> itself. Remove old copies of Xcode if you keep several, but not the one you use.</li>
+<li>Provisioning profiles and signing certificates. They take almost no space.</li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup shows DerivedData, simulator caches and Xcode archives as separate cards with their size and when you last built, and marks archives as worth a look because they hold the symbols for builds you shipped. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>Is it safe to delete DerivedData?</summary><p>Yes. DerivedData only holds build products, indexes and logs that Xcode generates from your projects. Quit Xcode, delete it, and the next build recreates what it needs. That first build will take longer.</p></details><details><summary>Will deleting DerivedData delete my code?</summary><p>No. Your source code lives in your project folders, not in DerivedData.</p></details><details><summary>Why does DerivedData keep growing back?</summary><p>Every build and every index writes into it, for every project you open. Clearing it is a periodic chore, not a one-time fix.</p></details><details><summary>What&#x27;s the difference between Clean Build Folder and deleting DerivedData?</summary><p>Clean Build Folder clears the build products for the current project. Deleting the DerivedData folder clears every project at once, including indexes and logs.</p></details><details><summary>Can I delete the iOS DeviceSupport folder?</summary><p>Yes. It only holds debug symbols copied from your devices. Xcode copies them again when you next connect a device on that iOS version.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/delete-node-modules/"><small>Guide · JavaScript</small><b>How to find and delete every node_modules folder on your Mac</b><span>Find every node_modules across your projects, sort by size, and delete the stale ones.</span></a><a class="card-link" href="/guides/clear-package-caches/"><small>Guide · Cheat sheet</small><b>How to clear every package manager cache on your Mac</b><span>Where npm, pnpm, Yarn, Bun, pip, uv, Cargo, Gradle, CocoaPods, Swift PM and Homebrew keep caches, and how to clear each.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>

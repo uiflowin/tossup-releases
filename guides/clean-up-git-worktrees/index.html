@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to clean up leftover git worktrees from Claude Code and other agents | Tossup</title>
+<meta name="description" content="Coding agents like Claude Code create a git worktree per task, and each is a full copy of your repo, often with its own node_modules. How to find them, check for unsaved work, and remove them safely.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://tossup.uiflow.in/guides/clean-up-git-worktrees/">
+<meta property="og:title" content="How to clean up leftover git worktrees from Claude Code and other agents | Tossup">
+<meta property="og:description" content="Coding agents like Claude Code create a git worktree per task, and each is a full copy of your repo, often with its own node_modules. How to find them, check for unsaved work, and remove them safely.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tossup.uiflow.in/guides/clean-up-git-worktrees/">
+<meta property="og:site_name" content="Tossup">
+<meta property="og:image" content="https://tossup.uiflow.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to clean up leftover git worktrees from Claude Code and other agents | Tossup">
+<meta name="twitter:description" content="Coding agents like Claude Code create a git worktree per task, and each is a full copy of your repo, often with its own node_modules. How to find them, check for unsaved work, and remove them safely.">
+<meta name="twitter:image" content="https://tossup.uiflow.in/assets/og.png">
+<link rel="icon" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/icon-512.png">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to clean up leftover git worktrees from coding agents", "description": "Coding agents like Claude Code create a git worktree per task, and each is a full copy of your repo, often with its own node_modules. How to find them, check for unsaved work, and remove them safely.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "author": {"@type": "Organization", "name": "UIFlow Technologies", "url": "https://tossup.uiflow.in/"}, "publisher": {"@type": "Organization", "name": "UIFlow Technologies Private Limited", "logo": {"@type": "ImageObject", "url": "https://tossup.uiflow.in/assets/icon-512.png"}}, "mainEntityOfPage": "https://tossup.uiflow.in/guides/clean-up-git-worktrees/", "image": "https://tossup.uiflow.in/assets/og.png", "about": ["git worktree", "Claude Code", "coding agents", "macOS disk space"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tossup", "item": "https://tossup.uiflow.in/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://tossup.uiflow.in/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to clean up leftover git worktrees from coding agents", "item": "https://tossup.uiflow.in/guides/clean-up-git-worktrees/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does deleting a git worktree delete the branch?", "acceptedAnswer": {"@type": "Answer", "text": "No. git worktree remove deletes the working folder and git's record of it. The branch and all its commits stay in the repository until you delete the branch."}}, {"@type": "Question", "name": "Is it safe to delete the .claude/worktrees folder?", "acceptedAnswer": {"@type": "Answer", "text": "Only after checking each worktree for uncommitted or untracked changes with git status. Anything committed is safe in the repository; anything uncommitted is lost with the folder."}}, {"@type": "Question", "name": "I deleted a worktree folder in Finder. Is that a problem?", "acceptedAnswer": {"@type": "Answer", "text": "Not really. Run git worktree prune in the main repository to remove git's leftover records of worktrees whose folders are gone."}}, {"@type": "Question", "name": "Why are worktrees so big?", "acceptedAnswer": {"@type": "Answer", "text": "The checkout itself is usually small, but each worktree gets its own node_modules, build output and virtual environments when an agent installs dependencies or builds the project."}}]}</script>
+</head>
+<body>
+<nav>
+  <div class="bar">
+    <a class="brand" href="/"><img src="/assets/icon-512.png" alt="">Tossup</a>
+    <div class="mid"><a href="/guides/" aria-current="page">Guides</a><a href="/blog/">Blog</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a></div>
+    <a class="pill" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download</a>
+  </div>
+</nav>
+
+<main class="post">
+  <div class="crumbs"><a href="/">Tossup</a><span>/</span><a href="/guides/">Guides</a></div>
+  <div class="kicker">Guide · Git</div>
+  <h1>How to clean up leftover git worktrees from coding agents</h1>
+  <p class="dek">Running agents in parallel means a git worktree per task. Each is a full checkout, often with its own dependencies installed. When the task is done the folder stays. Here's how to find them and remove them without losing work.</p>
+  <div class="meta"><span>Updated 18 December 2026</span><span>2 min read</span><span>macOS 14 and later</span></div>
+  <div class="toc"><b>On this page</b><ol><li><a href="#why-worktrees-pile-up">Why worktrees pile up</a></li><li><a href="#find-them">Find them</a></li><li><a href="#check-for-work-you-d-lose">Check for work you&#x27;d lose</a></li><li><a href="#remove-them-properly">Remove them properly</a></li><li><a href="#keep-worktrees-out-of-the-way">Keep worktrees out of the way</a></li></ol></div>
+  
+<div class="tldr"><b>Short answer</b>
+<p>From inside the main repo:</p>
+<pre><code>git worktree list
+git -C &lt;worktree-path&gt; status --short
+git worktree remove &lt;worktree-path&gt;
+git worktree prune</code></pre>
+<p>Removing a worktree deletes its folder, not its branch. Commits on that branch stay in the repo.</p>
+</div>
+
+<h2 id="why-worktrees-pile-up">Why worktrees pile up</h2>
+<p>A git worktree is a second (or tenth) working copy of the same repository, checked out on its own branch, sharing one <code>.git</code> database. Agents use them so several tasks can run side by side without stepping on each other's files. <a href="https://code.claude.com/docs">Claude Code</a>, for example, can put each session's worktree in <code>.claude/worktrees/</code> inside your repo.</p>
+<p>The checkout itself is usually small. What makes worktrees expensive is everything installed into them: each one that ran <code>npm install</code>, built the project or created a virtual environment has its own <code>node_modules</code>, build output and caches. Ten worktrees can mean ten copies of all of that.</p>
+
+<h2 id="find-them">Find them</h2>
+<p>In a repository, list every worktree git knows about:</p>
+<pre><code>git worktree list</code></pre>
+<p>To find agent worktrees across all your projects and see their sizes:</p>
+<pre><code>find ~/code -maxdepth 6 -type d -path '*/.claude/worktrees/*' -prune -exec du -sh {} + 2>/dev/null | sort -h</code></pre>
+<p>Adjust <code>~/code</code> and the folder name for other tools.</p>
+
+<h2 id="check-for-work-you-d-lose">Check for work you'd lose</h2>
+<p>Deleting a worktree folder only loses what isn't committed. Before removing one, check three things:</p>
+<ol>
+<li><strong>Uncommitted or untracked files:</strong> <code>git -C &lt;path&gt; status --short</code>. Empty output means nothing to lose.</li>
+<li><strong>Which branch it's on:</strong> <code>git -C &lt;path&gt; branch --show-current</code>. If this prints nothing, the worktree is on a detached HEAD, and any commits made there might not be on a branch.</li>
+<li><strong>Whether its commits are merged:</strong> <code>git branch --merged main</code> in the main repo lists branches already merged into <code>main</code>.</li>
+</ol>
+<div class="note warn"><p>Agents often leave work uncommitted, for example a half-finished change from a task you stopped. If <code>status</code> shows anything, look at it before removing the worktree. Commit it to the branch, stash it, or copy what you need.</p></div>
+
+<h2 id="remove-them-properly">Remove them properly</h2>
+<p>Let git remove the worktree, so its records stay consistent:</p>
+<pre><code>git worktree remove .claude/worktrees/fix-login</code></pre>
+<p>Git refuses if the worktree has uncommitted changes. Add <code>--force</code> only once you're sure you don't need them.</p>
+<p>If you already deleted worktree folders in Finder, git still has records of them. Clean those up with:</p>
+<pre><code>git worktree prune</code></pre>
+
+<h3>And the branches?</h3>
+<p>Removing a worktree leaves its branch in the repository. Delete branches you've merged with <code>git branch -d &lt;branch&gt;</code>. Git refuses if the branch isn't merged; use <code>-D</code> only when you're sure you don't want its commits.</p>
+
+<h2 id="keep-worktrees-out-of-the-way">Keep worktrees out of the way</h2>
+<ul>
+<li>Add the worktree folder (for example <code>.claude/worktrees/</code>) to your global gitignore so it never shows up as untracked in the main checkout.</li>
+<li>Remove each worktree when its pull request merges, rather than in a big batch later.</li>
+<li>If your projects use pnpm, worktrees share one package store, so installing in each costs much less disk than with npm.</li>
+</ul>
+
+  <aside class="app">
+  <img src="/assets/icon-512.png" alt="">
+  <div>
+    <h3>Or let Tossup find them</h3>
+    <p>Tossup finds Claude Code worktrees in your projects and asks git about each one. Clean worktrees go on one card you can toss together. Any with uncommitted or untracked changes get a separate card marked Personal, so they need a second confirmation. Free to scan; $5 once to clean.</p>
+    <div class="ctas"><a class="pill lg" href="https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Download for Mac</a><a class="pill lg light" href="/">How it works</a></div>
+  </div>
+</aside>
+
+  <h2 id="faq">Questions</h2><div class="faq"><details><summary>Does deleting a git worktree delete the branch?</summary><p>No. git worktree remove deletes the working folder and git's record of it. The branch and all its commits stay in the repository until you delete the branch.</p></details><details><summary>Is it safe to delete the .claude/worktrees folder?</summary><p>Only after checking each worktree for uncommitted or untracked changes with git status. Anything committed is safe in the repository; anything uncommitted is lost with the folder.</p></details><details><summary>I deleted a worktree folder in Finder. Is that a problem?</summary><p>Not really. Run git worktree prune in the main repository to remove git's leftover records of worktrees whose folders are gone.</p></details><details><summary>Why are worktrees so big?</summary><p>The checkout itself is usually small, but each worktree gets its own node_modules, build output and virtual environments when an agent installs dependencies or builds the project.</p></details></div>
+  <section class="related"><h2>Keep going</h2><div class="cards"><a class="card-link" href="/guides/delete-node-modules/"><small>Guide · JavaScript</small><b>How to find and delete every node_modules folder on your Mac</b><span>Find every node_modules across your projects, sort by size, and delete the stale ones.</span></a><a class="card-link" href="/blog/where-disk-space-goes-developer-mac/"><small>Blog</small><b>Where the disk space goes on a developer&#x27;s Mac</b><span>System Data is mostly your tools. A map of the usual suspects, with one command to measure each.</span></a><a class="card-link" href="/blog/why-tossup-uses-the-trash/"><small>Blog · How Tossup works</small><b>Why Tossup moves files to the Trash instead of deleting them</b><span>Every toss is undoable, personal files ask twice, and Tossup only empties what it put in the Trash.</span></a></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 UIFlow Technologies Private Limited</span>
+    <span><a href="/">Tossup</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/llms.txt">llms.txt</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.onclick = () => navigator.clipboard.writeText(pre.querySelector('code').innerText).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); });
+  pre.appendChild(b);
+});
+</script>
+</body>
+</html>
