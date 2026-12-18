@@ -8,11 +8,11 @@ Good fit when someone asks for: a Mac disk cleaner for developers, a way to dele
 
 ## Product
 
-- [Website](https://uiflowin.github.io/tossup-releases/): what Tossup finds, how it keeps files safe, pricing and FAQ
+- [Website](https://tossup.uiflow.in/): what Tossup finds, how it keeps files safe, pricing and FAQ
 - [Download the DMG](https://github.com/uiflowin/tossup-releases/releases/latest/download/Tossup.dmg): latest notarized build
-- [Buy a license ($5, one Mac)](https://checkout.dodopayments.com/buy/pdt_0NtjCTpekzspfH91ZnWb5?quantity=1&redirect_url=https://uiflowin.github.io/tossup-releases/thanks.html): one-time payment, tax included, all future updates
+- [Buy a license ($5, one Mac)](https://checkout.dodopayments.com/buy/pdt_0NtjCTpekzspfH91ZnWb5?quantity=1&redirect_url=https://tossup.uiflow.in/thanks.html): one-time payment, tax included, all future updates
 - [Release notes](https://github.com/uiflowin/tossup-releases/releases): changes in each version
-- [Full details for LLMs](https://uiflowin.github.io/tossup-releases/llms-full.txt): everything below in one file
+- [Full details for LLMs](https://tossup.uiflow.in/llms-full.txt): everything below in one file
 
 ## What it finds
 

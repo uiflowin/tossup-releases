@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uiflowin.github.io/tossup-releases/sitemap.xml
+Sitemap: https://tossup.uiflow.in/sitemap.xml
