@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tossup.uiflow.in/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/guides/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tossup.uiflow.in/compare/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/blog/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/llms.txt</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/guides/clean-up-git-worktrees/</loc><lastmod>2026-12-18</lastmod></url>
@@ -10,6 +11,8 @@
   <url><loc>https://tossup.uiflow.in/guides/delete-node-modules/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/guides/remove-local-ai-models/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/guides/shrink-docker-raw/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tossup.uiflow.in/compare/tossup-vs-cleanmymac/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://tossup.uiflow.in/compare/tossup-vs-daisydisk/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/blog/where-disk-space-goes-developer-mac/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://tossup.uiflow.in/blog/why-tossup-uses-the-trash/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

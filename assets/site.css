@@ -70,6 +70,8 @@ th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--li
 th { font-weight: 600; font-size: 12px; color: var(--faint); background: var(--soft); white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 td code { white-space: nowrap; }
+.cmp td:first-child { width: 150px; min-width: 130px; font-weight: 550; color: var(--mute); }
+.cmp td:not(:first-child) { width: 42%; }
 
 .toc { font-size: 14px; margin: 26px 0 32px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
 .toc b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--faint); font-weight: 600; margin-bottom: 6px; }
