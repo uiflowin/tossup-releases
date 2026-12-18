@@ -200,6 +200,9 @@ footer { border-top: 1px solid var(--line); padding: 24px 0 36px; font-size: 12p
 footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 footer a { margin-left: 18px; } footer a:hover { color: var(--ink); }
 footer .credits { font: italic 12px var(--serif); flex-basis: 100%; }
+footer .badges { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+footer .badges a { margin-left: 0; opacity: .8; } footer .badges a:hover { opacity: 1; }
+footer .badges img { height: 32px; width: auto; display: block; }
 
 canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 .rv { opacity: 0; transform: translateY(12px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
@@ -389,6 +392,10 @@ canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events
   <div class="wrap">
     <span>&copy; 2026 UIFlow Technologies Private Limited</span>
     <span><a href="https://github.com/uiflowin/tossup-releases/releases/latest">Release notes</a><a href="mailto:hi@uiflow.in">hi@uiflow.in</a></span>
+    <span class="badges" aria-label="Tossup in app directories">
+      <a href="https://allmacapps.com/app/tossup" target="_blank" rel="noopener"><img src="https://badges.allmacapps.com/tossup.svg" alt="Tossup on All Mac Apps" loading="lazy"></a>
+      <a href="https://theusefulmedia.com/apps/api/go/r/1373-083f7e1a" target="_blank" rel="noopener"><img src="https://theusefulmedia.com/apps/api/badge/r/1373-083f7e1a.svg" alt="In review on The Useful Apps" width="120" height="32" loading="lazy"></a>
+    </span>
     <span class="credits">Paintings are in the public domain, via Wikimedia Commons: Millet, The Gleaners (Musée d'Orsay); Turner, The Fighting Temeraire (National Gallery, London); Monet, Water Lilies (Art Institute of Chicago).</span>
   </div>
 </footer>
